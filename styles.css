@@ -43,13 +43,13 @@ select.ex-field { padding-right: 8px; }
 .ex-colorpick { width: 48px; height: 28px; padding: 0; border: 0; border-radius: 8px; background: transparent; cursor: pointer; }
 
 .ex-b { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 32px; padding-inline: 12px; border: 0; border-radius: var(--radius); background: var(--surface-hover); color: var(--text); font: inherit; font-weight: 600; font-size: 13px; cursor: pointer; white-space: nowrap; transition: background 120ms cubic-bezier(.2,.8,.2,1); }
-.ex-b:hover { background: #36363d; }
-.ex-b:active { background: #28282e; }
+.ex-b:hover { background: var(--surface-raised, #36363d); }
+.ex-b:active { background: var(--surface-pressed, #28282e); }
 .ex-b.ex-ghost { background: transparent; color: var(--text-dim); }
 .ex-b.ex-ghost:hover { background: var(--surface-alt); color: var(--text); }
 .ex-b.ex-pri { background: var(--tint); color: var(--tint-ink); }
-.ex-b.ex-pri:hover { background: #473a17; }
-.ex-b.ex-pri:active { background: #30270f; }
+.ex-b.ex-pri:hover { background: var(--tint-hover, #473a17); }
+.ex-b.ex-pri:active { background: var(--accent-soft-press, #30270f); }
 .ex-b:disabled { opacity: .38; cursor: not-allowed; }
 .ex-b.ex-wide { width: 100%; } .ex-b.ex-tall { height: 44px; font-size: 14px; }
 
