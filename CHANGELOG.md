@@ -1,5 +1,6 @@
 # Changelog
 
+- **New:** the result names the sounds that were left out because their audio file is missing. They used to be skipped without a word.
 - **Changed:** the video style "Spectrum" is now "Spectrogram", and its exported files are named "Spectrogram viz".
 
 ## 1.3.1 — Time estimate
