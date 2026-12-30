@@ -768,9 +768,13 @@ export default class ExportPlugin {
     // What "How the scene is set up" describes: each sound's effective
     // settings in this preset, with its volume.
     const sceneSounds = []
+    const leftOut = []
     for (const presetSound of preset.sounds) {
       const baseline = this.library.find((e) => e.id === presetSound.soundId)
-      if (!baseline || baseline.status !== 'ok') continue
+      if (!baseline || baseline.status !== 'ok') {
+        if (baseline) leftOut.push(baseline.name)
+        continue
+      }
       // Per-preset sound overrides (planned 2026-09-12): export must reflect
       // this preset's own effective view of the sound, not its raw baseline.
       const entry = applySoundOverride(baseline, presetSound.overrides)
@@ -859,9 +863,11 @@ export default class ExportPlugin {
         recordRun(localStorage, { presetId: preset.id, videoMode: this.videoMode, outputSeconds: durationSeconds, tookSeconds: (Date.now() - renderStartedAt) / 1000 })
         // 'video-only' deletes the standalone audio file once the video
         // exists (see exportMix.js), so lead with the video in that case.
-        const mainPath = result.audioRemoved ? result.videoPath : outputPath
+        // The app gives the audio another name when the earlier export of that name is open in a player.
+        const mainPath = result.audioRemoved ? result.videoPath : (result.audioPath ?? outputPath)
         this.lastExportPath = mainPath
         const notes = [{ text: `Saved to ${mainPath}` }]
+        if (leftOut.length > 0) notes.push({ text: `Left out, the audio file is missing: ${leftOut.join(', ')}`, kind: 'warn' })
         if (result.videoPath && !result.audioRemoved) notes.push({ text: `Video: ${result.videoPath}` })
         // A failed video in 'video-only' mode leaves the audio file in place.
         else if (result.videoError) notes.push({ text: `Video render failed: ${result.videoError}`, kind: 'err' })
