@@ -758,7 +758,8 @@ export default class ExportPlugin {
     const groupFluctuationById = new Map()
     for (const group of preset.groups ?? []) {
       groupFluctuationById.set(group.id, group.filters?.fluctuation ?? null)
-      for (const soundId of group.soundIds) groupIdBySoundId.set(soundId, group.id)
+      // A sound in two groups plays through the first one, so it is exported through that one too.
+      for (const soundId of group.soundIds) if (!groupIdBySoundId.has(soundId)) groupIdBySoundId.set(soundId, group.id)
     }
 
     const sounds = []
